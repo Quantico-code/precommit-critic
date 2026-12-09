@@ -291,14 +291,14 @@ class TestCli(unittest.TestCase):
         def boom(*args, **kwargs):
             raise AssertionError("network was called")
 
-        saved = pc.list_models, pc.ollama_available, pc.ollama_generate
-        pc.list_models = pc.ollama_available = pc.ollama_generate = boom
+        saved = pc.list_models, pc.ollama_generate
+        pc.list_models = pc.ollama_generate = boom
         try:
             with tempfile.TemporaryDirectory() as d:
                 path = self.write_diff(d, make_diff("a.py", ["x = 1"]))
                 code, out, err = run_cli(["--diff-file", path, "--rules-only"])
         finally:
-            pc.list_models, pc.ollama_available, pc.ollama_generate = saved
+            pc.list_models, pc.ollama_generate = saved
         self.assertEqual(code, 0)
 
     def test_missing_model_prints_one_note(self):

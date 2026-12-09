@@ -464,10 +464,6 @@ def list_models(host: str = DEFAULT_HOST, timeout: float = 2.0) -> Optional[List
     return [m.get("name", "") for m in models if isinstance(m, dict)]
 
 
-def ollama_available(host: str = DEFAULT_HOST, timeout: float = 2.0) -> bool:
-    return list_models(host, timeout) is not None
-
-
 def model_present(models: Sequence[str], name: str) -> bool:
     if not models:
         return False
