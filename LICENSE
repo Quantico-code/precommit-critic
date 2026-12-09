@@ -1,21 +1,86 @@
-MIT License
+THE NO-SELLING LICENCE v1.0
+Copyright (c) 2026 Quanti. Founded by Lucas Owen. All rights reserved.
 
-Copyright (c) 2026 Lucas Owen
+This software is free for people. It is not free for companies.
+Read this whole file before you use the software.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. FREE USE
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You may use, run, copy, change and share this software, and any version
+you change, for any purpose that does not make money. This includes
+personal use, study, teaching, research, and use by a charity that does
+not sell the software or a product built from it.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+You must keep this file and the copyright line above in every copy and
+in every version you change.
+
+2. NO COMMERCIAL USE
+
+You may not use this software, or any part of it, in a commercial
+product or a commercial service. Commercial means any activity that makes
+money or is done to make money. It includes:
+
+  a. selling the software, a version of it, or access to it;
+  b. putting it in a product you sell, a paid service, or a paid hosted
+     service;
+  c. using it inside a company to do paid work or to make a product for
+     sale;
+  d. using it in advertising, or to train a model you sell.
+
+A tip, a donation, or a student project is not commercial use. If you are
+not sure whether your use is commercial, ask.
+
+3. A COMMERCIAL LICENCE COSTS CREDIT
+
+If you want to use this software commercially, write to Quanti (founded
+by Lucas Owen) and ask. You do not have a commercial licence until you
+get a written answer that says you do. A commercial licence is granted
+only with the credit terms in section 4. Those terms are the price.
+
+4. THE CREDIT TERMS FOR A COMMERCIAL LICENCE
+
+These terms apply only to a commercial licence. A free user does not have
+to display this credit.
+
+The credit must read, exactly:
+
+    Built on precommit-critic by Quanti
+    https://github.com/<you>/precommit-critic
+
+and it must appear in all of these places:
+
+  a. inside the product: the start screen, the About box, every page
+     footer, and the settings screen;
+  b. in the README, at the top, above your own name;
+  c. on your website: the home page and the product page;
+  d. in every press release, blog post, launch post and social post about
+     the product, in the first two sentences;
+  e. on the first and last slide of every deck, and the first and last
+     frame of every demo video;
+  f. in the source header of every file that uses it.
+
+The credit must be visible without a click, a hover or a scroll, and its
+type must be at least as large as your own product name. You may not hide
+it on a legal page. You may not say or imply that you wrote the part that
+came from this project. If any item is missing, the commercial licence is
+void and the use is unlicensed under section 2.
+
+5. NO OTHER RIGHTS
+
+This licence gives you no right to the Quanti name, logo or trademarks,
+except to give the credit in section 4. It gives you no patent licence.
+
+6. ENDING
+
+Your rights end at once if you break any term. On ending, you must stop
+all use and delete every copy you hold.
+
+7. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. QUANTI
+IS NOT LIABLE FOR ANY LOSS OR DAMAGE THAT COMES FROM THE USE OF THE
 SOFTWARE.
+
+8. ACCEPTANCE
+
+If you use the software, you accept this licence.

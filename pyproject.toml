@@ -7,7 +7,7 @@ name = "precommit-critic"
 version = "0.1.0"
 description = "Review a staged git diff before you commit, with rules plus an optional local model."
 requires-python = ">=3.9"
-license = {text = "MIT"}
+license = {text = "The No-Selling Licence v1.0"}
 readme = "README.md"
 
 [project.scripts]
