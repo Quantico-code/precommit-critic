@@ -477,6 +477,20 @@ def model_present(models: Sequence[str], name: str) -> bool:
     return any(m.split(":")[0] == base for m in models)
 
 
+THINK_RE = re.compile(r"<think\b.*?</think>", re.DOTALL | re.IGNORECASE)
+
+
+def strip_thinking(text: str) -> str:
+    """Remove a reasoning model's  block from its answer."""
+    if not text:
+        return ""
+    cleaned = THINK_RE.sub("", text)
+    lowered = cleaned.lower()
+    if "<think" in lowered:
+        cleaned = cleaned[: lowered.find("<think")]
+    return cleaned.strip()
+
+
 def ollama_generate(
     prompt: str,
     model: str = DEFAULT_MODEL,
@@ -493,7 +507,7 @@ def ollama_generate(
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         text = data.get("response")
-        return text if isinstance(text, str) else None
+        return strip_thinking(text) if isinstance(text, str) else None
     except (urllib.error.URLError, OSError, ValueError, KeyError):
         return None
 
