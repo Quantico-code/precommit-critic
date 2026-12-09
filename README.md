@@ -154,7 +154,8 @@ python3 -m unittest discover -s tests -v
 
 ## Licence
 
-The No-Selling Licence v1.0. Free to use, not free to sell. See `LICENSE`.
+The No-Selling Licence v1.0. Copyright (c) 2026 Quanti. Free to use, not
+free to sell. See `LICENSE`.
 Commercial use needs a written licence and the credit terms in section 4.
 
 Built on `git` and optional [Ollama](https://github.com/ollama/ollama) (MIT).

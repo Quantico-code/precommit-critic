@@ -1,41 +1,48 @@
 THE NO-SELLING LICENCE v1.0
 Copyright (c) 2026 Quanti. Founded by Lucas Owen. All rights reserved.
 
-This software is free for people. It is not free for companies.
-Read this whole file before you use the software.
+Commercial licence requests: open an issue at https://github.com/<you>/precommit-critic or write to
+the copyright holder.
+
+"Software" means this program, its source code, and any version of it that
+you change.
+
+This Software is free for people. It is not free for companies.
+Read this whole file before you use the Software.
 
 1. FREE USE
 
-You may use, run, copy, change and share this software, and any version
-you change, for any purpose that does not make money. This includes
-personal use, study, teaching, research, and use by a charity that does
-not sell the software or a product built from it.
+You may use, run, copy, change and share the Software for any purpose that
+does not make money. This includes personal use, study, teaching, research,
+and use by a charity that does not sell the Software or a product built
+from it.
 
-You must keep this file and the copyright line above in every copy and
-in every version you change.
+You must keep this file and the copyright line above in every copy and in
+every version you change.
 
 2. NO COMMERCIAL USE
 
-You may not use this software, or any part of it, in a commercial
-product or a commercial service. Commercial means any activity that makes
-money or is done to make money. It includes:
+You may not use the Software in a commercial product or a commercial
+service. Commercial means any activity that makes money or is done to make
+money. It includes:
 
-  a. selling the software, a version of it, or access to it;
-  b. putting it in a product you sell, a paid service, or a paid hosted
-     service;
-  c. using it inside a company to do paid work or to make a product for
-     sale;
-  d. using it in advertising, or to train a model you sell.
+  a. selling the Software, a version of it, or access to it;
+  b. putting the Software in a product you sell, a paid service, or a paid
+     hosted service;
+  c. using the Software inside a company to do paid work or to make a
+     product for sale;
+  d. using the Software in advertising, or to train a model you sell.
 
 A tip, a donation, or a student project is not commercial use. If you are
 not sure whether your use is commercial, ask.
 
 3. A COMMERCIAL LICENCE COSTS CREDIT
 
-If you want to use this software commercially, write to Quanti (founded
-by Lucas Owen) and ask. You do not have a commercial licence until you
-get a written answer that says you do. A commercial licence is granted
-only with the credit terms in section 4. Those terms are the price.
+If you want to use the Software commercially, write to the copyright holder
+at the address at the top of this file and ask. You do not have a
+commercial licence until you get a written answer that says you do. A
+commercial licence is granted only with the credit terms in section 4.
+Those terms are the price.
 
 4. THE CREDIT TERMS FOR A COMMERCIAL LICENCE
 
@@ -57,30 +64,31 @@ and it must appear in all of these places:
      the product, in the first two sentences;
   e. on the first and last slide of every deck, and the first and last
      frame of every demo video;
-  f. in the source header of every file that uses it.
+  f. in the source header of every file that uses the Software.
 
-The credit must be visible without a click, a hover or a scroll, and its
-type must be at least as large as your own product name. You may not hide
-it on a legal page. You may not say or imply that you wrote the part that
-came from this project. If any item is missing, the commercial licence is
+Where the credit appears inside the product or on your website, it must be
+visible without a click, a hover or a scroll, and its type must be at least
+as large as your own product name. It must not be hidden on a legal page.
+You may not say or imply that you wrote the part that came from this
+project. If any item in this section is missing, the commercial licence is
 void and the use is unlicensed under section 2.
 
 5. NO OTHER RIGHTS
 
 This licence gives you no right to the Quanti name, logo or trademarks,
-except to give the credit in section 4. It gives you no patent licence.
+except to state truthfully that the Software is used or built on, and to
+give the credit in section 4. It gives you no patent licence.
 
 6. ENDING
 
-Your rights end at once if you break any term. On ending, you must stop
-all use and delete every copy you hold.
+Your rights end at once if you break any term. On ending, you must stop all
+use and delete every copy you hold.
 
 7. NO WARRANTY
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. QUANTI
-IS NOT LIABLE FOR ANY LOSS OR DAMAGE THAT COMES FROM THE USE OF THE
-SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. QUANTI IS
+NOT LIABLE FOR ANY LOSS OR DAMAGE THAT COMES FROM THE USE OF THE SOFTWARE.
 
 8. ACCEPTANCE
 
-If you use the software, you accept this licence.
+If you use the Software, you accept this licence.
