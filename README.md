@@ -4,6 +4,68 @@ Review a staged git diff before you commit. Deterministic rules always run. A
 local model adds a second pass when Ollama is available. The diff never leaves
 your machine.
 
+A commit is the last cheap moment to catch a debug print, a key, or a TODO.
+This tool reads the staged diff, runs eight rules on the added lines, and stops
+the commit when you ask it to. A local model can add notes about logic, but the
+rules work alone.
+
+## Contents
+
+- [The problem](#the-problem)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Rules](#rules)
+- [Examples](#examples)
+- [The model pass](#the-model-pass)
+- [Options](#options)
+- [How it works](#how-it-works)
+- [Limits](#limits)
+- [Troubleshooting](#troubleshooting)
+- [Tests](#tests)
+- [Project layout](#project-layout)
+- [Licence](#licence)
+- [Credits](#credits)
+
+## The problem
+
+A pre-commit hook usually checks formatting. It does not read the code. A
+reviewer reads the code, but a week later, and not for a one-line fix.
+
+This tool reads the diff at commit time. It finds the mistakes that are easy to
+miss and cheap to fix: a `print()` left in, a hardcoded password, a merge
+marker, a test file with no new test.
+
+## Requirements
+
+- Python 3.9 or newer. No packages to install.
+- `git`.
+- Optional: [Ollama](https://ollama.com) with a model, for the second pass.
+
+## Install
+
+**1. Install the command, then the hook:**
+
+```sh
+pipx install git+https://github.com/Quantico-code/precommit-critic
+cd ~/your-project
+precommit-critic install
+```
+
+**2. No pipx? Clone it and call the script by path:**
+
+```sh
+git clone https://github.com/Quantico-code/precommit-critic ~/tools/precommit-critic
+cd ~/your-project
+python3 ~/tools/precommit-critic/precommit_critic.py install
+```
+
+**3. Run it by hand, with no hook:**
+
+```sh
+python3 precommit_critic.py --staged
+```
+
 ## Quick start
 
 Install it once, then turn it on inside the repo you work in:
@@ -12,14 +74,6 @@ Install it once, then turn it on inside the repo you work in:
 pipx install git+https://github.com/Quantico-code/precommit-critic
 cd ~/your-project
 precommit-critic install
-```
-
-No pipx? Clone it and call the script by path:
-
-```sh
-git clone https://github.com/Quantico-code/precommit-critic ~/tools/precommit-critic
-cd ~/your-project
-python3 ~/tools/precommit-critic/precommit_critic.py install
 ```
 
 Then commit as usual. The hook runs on every commit:
@@ -51,19 +105,7 @@ python3 precommit_critic.py --diff-file examples/sample.diff --rules-only
 The hook calls `python3`. If your project needs a different interpreter, edit
 the three-line hook in `.git/hooks/pre-commit`.
 
-## What it does
-
-- Parses the unified diff itself, so every finding has a real file and line.
-- Runs 8 rules on the added lines only. Removed code is not reviewed.
-- Skips binary files, lock files, minified files and vendored folders.
-- Sends added lines to a local model in chunks and keeps only notes that cite a
-  line that exists in the diff.
-- Installs and removes a `pre-commit` hook. It will not overwrite a hook you
-  already have unless you pass `--force`.
-- Prints JSON with `--json`, for CI.
-- Exits 1 with `--block` when it finds something.
-
-### Rules
+## Rules
 
 | Rule | What it catches |
 |---|---|
@@ -79,21 +121,51 @@ the three-line hook in `.git/hooks/pre-commit`.
 Rules are heuristics. CRIT001 flags `print()` on purpose, so a CLI tool will
 trip it. Turn a rule off by editing `run_rules()`.
 
-### Options
+## Examples
 
+**Review the staged diff, rules only:**
+
+```sh
+precommit-critic --staged --rules-only
 ```
-precommit-critic [run] [--staged | --range REV] [--diff-file PATH]
-                       [--rules-only] [--block] [--max-bytes N]
-                       [--timeout SEC] [--budget SEC]
-                       [--model NAME] [--host URL] [--json] [--quiet]
-precommit-critic install [--force]
+
+**Review everything since a branch point:**
+
+```sh
+precommit-critic --range main
+```
+
+**Review a range of commits:**
+
+```sh
+precommit-critic --range v1.0..v1.1
+```
+
+**Review a saved diff, in CI:**
+
+```sh
+precommit-critic --diff-file changes.diff --rules-only --json
+```
+
+**Stop the commit when there is a finding:**
+
+```sh
+precommit-critic --staged --block
+```
+
+**Remove the hook:**
+
+```sh
 precommit-critic uninstall
 ```
 
-`--range REV` reviews changes since `REV`, or between `A..B`.
-`--diff-file` reviews a saved diff, which is useful in CI and for demos.
-`--timeout` caps one model answer. `--budget` caps the whole model pass. The
-installed hook uses `--timeout 20 --budget 25`, so a commit never waits long.
+**Replace a hook you already have:**
+
+```sh
+precommit-critic install --force
+```
+
+Without `--force`, the tool refuses to overwrite a hook that is not its own.
 
 ## The model pass
 
@@ -115,13 +187,34 @@ crashes and never waits on the network for more than two seconds. If the model
 is installed but slow, the pass stops at the budget and says how many chunks it
 skipped. A cold model load is the usual cause; the next run is faster.
 
-## Built on
+## Options
 
-- `git` for the diff. No library.
-- [Ollama](https://ollama.com) (MIT) for the optional model pass. Any model
-  that follows the `/api/generate` format works.
+```
+precommit-critic [run] [--staged | --range REV] [--diff-file PATH]
+                       [--rules-only] [--block] [--max-bytes N]
+                       [--timeout SEC] [--budget SEC]
+                       [--model NAME] [--host URL] [--json] [--quiet]
+precommit-critic install [--force]
+precommit-critic uninstall
+```
 
-No other dependencies. Python 3.9 or newer, standard library only.
+| Flag | Default | Meaning |
+|---|---|---|
+| `--staged` | on | review staged changes |
+| `--range REV` | — | review changes since `REV`, or between `A..B` |
+| `--diff-file PATH` | — | review a saved diff |
+| `--rules-only` | off | skip the model pass |
+| `--block` | off | exit 1 when anything is found |
+| `--max-bytes N` | `6000` | model chunk size |
+| `--timeout N` | `60` | seconds for one model answer |
+| `--budget N` | `90` | seconds for the whole model pass |
+| `--model NAME` | `qwen3:4b` | Ollama model |
+| `--host URL` | `http://127.0.0.1:11434` | Ollama host |
+| `--json` | off | machine-readable output |
+| `--quiet` | off | summary line only |
+
+The installed hook uses `--timeout 20 --budget 25`, so a commit never waits
+long.
 
 ## How it works
 
@@ -136,6 +229,8 @@ No other dependencies. Python 3.9 or newer, standard library only.
 5. The hook is a three-line shell script with a marker comment, so `uninstall`
    can tell its own hook from yours.
 
+Binary files, lock files, minified files and vendored folders are skipped.
+
 ## Limits
 
 - The rules are pattern matches. They can miss real problems and they can be
@@ -143,6 +238,28 @@ No other dependencies. Python 3.9 or newer, standard library only.
 - The model can be wrong. It sees only the added lines, not the whole file.
   Treat its notes as a second opinion, not a gate.
 - Only text diffs are reviewed. Images, PDFs and other binary files are skipped.
+- Removed code is not reviewed. A commit that only deletes lines gets no
+  findings.
+- The hook runs `python3`. A project with a different interpreter needs an edit.
+
+## Troubleshooting
+
+**The hook does not run.** Check that `.git/hooks/pre-commit` exists and is
+executable. Run `precommit-critic install` again.
+
+**`hook already exists`** — the repo has its own hook. Merge the two by hand, or
+use `--force` to replace it.
+
+**The commit is slow.** The model pass has a budget. Lower it with
+`--budget 10`, or install with `--rules-only` in the hook.
+
+**`Ollama is not running`** — the rules still run. That is normal.
+
+**Too many findings on a CLI tool.** CRIT001 flags `print()` on purpose. Edit
+`run_rules()` to drop the rule for that repo.
+
+**A finding points at the wrong line.** The diff parser tracks hunk headers. A
+diff edited by hand can confuse it. Use the real `git diff` output.
 
 ## Tests
 
@@ -152,10 +269,29 @@ python3 -m unittest discover -s tests -v
 
 42 tests. No network access is needed.
 
+## Project layout
+
+```
+precommit-critic/
+  precommit_critic.py     the whole tool
+  examples/sample.diff    a diff with known findings
+  tests/test_precommit_critic.py
+  README.md
+  LICENSE
+  pyproject.toml
+```
+
 ## Licence
 
-The No-Selling Licence v1.0. Copyright (c) 2026 Quanti. Free to use, not
-free to sell. See `LICENSE`.
+The No-Selling Licence v1.0. Copyright (c) 2026 Quanti. Founded by Lucas Owen.
+Free to use, not free to sell. See `LICENSE`.
 Commercial use needs a written licence and the credit terms in section 4.
 
-Built on `git` and optional [Ollama](https://github.com/ollama/ollama) (MIT).
+## Credits
+
+- `git` for the diff. No library.
+- [Ollama](https://ollama.com) (MIT) for the optional model pass. Any model
+  that follows the `/api/generate` format works.
+
+No other dependencies. Python 3.9 or newer, standard library only. This tool is
+not affiliated with Ollama.
