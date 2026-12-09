@@ -481,7 +481,7 @@ THINK_RE = re.compile(r"<think\b.*?</think>", re.DOTALL | re.IGNORECASE)
 
 
 def strip_thinking(text: str) -> str:
-    """Remove a reasoning model's  block from its answer."""
+    """Remove a reasoning model's think block from its answer."""
     if not text:
         return ""
     cleaned = THINK_RE.sub("", text)
