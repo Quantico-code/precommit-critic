@@ -1,7 +1,7 @@
 THE NO-SELLING LICENCE v1.0
 Copyright (c) 2026 Quanti. Founded by Lucas Owen. All rights reserved.
 
-Commercial licence requests: open an issue at https://github.com/<you>/precommit-critic or write to
+Commercial licence requests: open an issue at https://github.com/Quantico-code/precommit-critic or write to
 the copyright holder.
 
 "Software" means this program, its source code, and any version of it that
@@ -52,7 +52,7 @@ to display this credit.
 The credit must read, exactly:
 
     Built on precommit-critic by Quanti
-    https://github.com/<you>/precommit-critic
+    https://github.com/Quantico-code/precommit-critic
 
 and it must appear in all of these places:
 

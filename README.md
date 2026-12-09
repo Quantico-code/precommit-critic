@@ -9,7 +9,7 @@ your machine.
 Install it once, then turn it on inside the repo you work in:
 
 ```sh
-pipx install git+https://github.com/<you>/precommit-critic
+pipx install git+https://github.com/Quantico-code/precommit-critic
 cd ~/your-project
 precommit-critic install
 ```
@@ -17,7 +17,7 @@ precommit-critic install
 No pipx? Clone it and call the script by path:
 
 ```sh
-git clone https://github.com/<you>/precommit-critic ~/tools/precommit-critic
+git clone https://github.com/Quantico-code/precommit-critic ~/tools/precommit-critic
 cd ~/your-project
 python3 ~/tools/precommit-critic/precommit_critic.py install
 ```
