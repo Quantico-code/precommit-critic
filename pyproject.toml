@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "precommit-critic"
+version = "0.1.0"
+description = "Review a staged git diff before you commit, with rules plus an optional local model."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+readme = "README.md"
+
+[project.scripts]
+precommit-critic = "precommit_critic:main"
+
+[tool.setuptools]
+py-modules = ["precommit_critic"]
